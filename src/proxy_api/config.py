@@ -30,10 +30,12 @@ def get_settings(config_path: Path | None = None) -> Settings:
     if not path.exists():
         example_path = Path("config.toml.example")
         if example_path.exists():
-            data = tomllib.loads(example_path.read_text(encoding="utf-8"))
+            with example_path.open("rb") as handle:
+                data = tomllib.load(handle)
             return _settings_from_dict(data)
         return Settings()
-    data = tomllib.loads(path.read_text(encoding="utf-8"))
+    with path.open("rb") as handle:
+        data = tomllib.load(handle)
     return _settings_from_dict(data)
 
 

@@ -25,8 +25,8 @@ def test_audit_logger_writes_jsonl(tmp_path: Path, capsys) -> None:
         is_stream=False,
     )
     logger.write(event)
-    stdout = capsys.readouterr().out.strip()
-    assert json.loads(stdout)["request_id"] == "req-1"
-    lines = (tmp_path / "audit.jsonl").read_text(encoding="utf-8").strip().splitlines()
-    assert len(lines) == 1
-    assert json.loads(lines[0])["status_code"] == 200
+    stdout_payload = json.loads(capsys.readouterr().out.strip())
+    file_payload = json.loads((tmp_path / "audit.jsonl").read_text(encoding="utf-8").strip())
+    assert stdout_payload["request_id"] == "req-1"
+    assert file_payload["status_code"] == 200
+    assert stdout_payload == file_payload

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict
+from pathlib import Path
 from typing import Any
 
 import orjson
@@ -15,10 +16,10 @@ class AuditLogger:
 
     def write(self, event: AuditEvent) -> None:
         payload = self._to_payload(event)
-        line = orjson.dumps(payload).decode("utf-8")
-        print(line, flush=True)
+        line = orjson.dumps(payload)
+        print(line.decode("utf-8"), flush=True)
         with self.audit_file_path.open("ab") as handle:
-            handle.write(line.encode("utf-8"))
+            handle.write(line)
             handle.write(b"\n")
 
     def _to_payload(self, event: AuditEvent) -> dict[str, Any]:

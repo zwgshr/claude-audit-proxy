@@ -17,7 +17,7 @@ def create_app(project_root: Path | None = None) -> Starlette:
     root = (project_root or Path.cwd()).resolve()
     settings = get_settings(root / "config.toml")
     audit_logger = AuditLogger(audit_file_path=settings.resolved_audit_file_path(root))
-    proxy_service = ProxyService(settings=settings, audit_logger=audit_logger, project_root=str(root))
+    proxy_service = ProxyService(settings=settings, audit_logger=audit_logger, project_root=root)
 
     @asynccontextmanager
     async def lifespan(app: Starlette):
