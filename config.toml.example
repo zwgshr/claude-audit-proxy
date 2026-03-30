@@ -1,0 +1,10 @@
+listen_host = "127.0.0.1"
+listen_port = 8787
+upstream_base_url = "http://127.0.0.1:9000"
+audit_file_path = "var/audit/audit.jsonl"
+audit_body_dir = "var/audit/bodies"
+request_timeout = 600.0
+connect_timeout = 10.0
+log_request_body = true
+log_response_body = true
+inline_body_max_bytes = 32768
