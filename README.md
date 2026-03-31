@@ -1,4 +1,4 @@
-# proxy-api
+# claude-audit-proxy
 
 一个基于 Python 3.14 + uv 的本地代理服务，用来转发 Claude Code 的请求到你的内部网关，并尽量完整记录请求与响应，方便排查问题。
 
@@ -18,7 +18,7 @@
 ## 安装依赖
 
 ```bash
-cd /data/proxy-api
+cd /data/claude-audit-proxy
 uv python install 3.14
 uv sync --python 3.14
 ```
@@ -50,8 +50,8 @@ inline_body_max_bytes = 32768
 ## 启动
 
 ```bash
-cd /data/proxy-api
-uv run --python 3.14 proxy-api
+cd /data/claude-audit-proxy
+uv run --python 3.14 claude-audit-proxy
 ```
 
 默认监听：
@@ -92,7 +92,7 @@ curl http://127.0.0.1:8787/healthz
 ## 运行测试
 
 ```bash
-cd /data/proxy-api
+cd /data/claude-audit-proxy
 uv run --python 3.14 pytest -q
 ```
 

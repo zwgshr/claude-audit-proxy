@@ -1,7 +1,7 @@
 import base64
 from pathlib import Path
 
-from proxy_api.body_capture import StreamBodyWriter, capture_body
+from claude_audit_proxy.body_capture import StreamBodyWriter, capture_body
 
 
 def test_capture_empty_body() -> None:

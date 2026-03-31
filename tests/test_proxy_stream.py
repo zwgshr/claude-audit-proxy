@@ -4,7 +4,7 @@ from pathlib import Path
 import httpx
 from starlette.testclient import TestClient
 
-from proxy_api.app import create_app
+from claude_audit_proxy.app import create_app
 
 
 def test_proxy_stream_roundtrip(tmp_path: Path) -> None:

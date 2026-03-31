@@ -5,7 +5,7 @@ import httpx
 import pytest
 from starlette.testclient import TestClient
 
-from proxy_api.app import create_app
+from claude_audit_proxy.app import create_app
 
 
 @pytest.mark.asyncio

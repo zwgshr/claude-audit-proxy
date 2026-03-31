@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
 
-from proxy_api.audit import AuditLogger
-from proxy_api.models import AuditEvent, BodyRecord
+from claude_audit_proxy.audit import AuditLogger
+from claude_audit_proxy.models import AuditEvent, BodyRecord
 
 
 def test_audit_logger_writes_jsonl(tmp_path: Path, capsys) -> None:
